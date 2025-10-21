@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suzie's Fragrances</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      color: #333;
+      background: url('https://i.ibb.co/8ny0v9Qn/IMG-20251021-WA0456.jpg') no-repeat center center fixed;
+      background-size: cover;
+      backdrop-filter: brightness(0.95);
+    }
+
+    header {
+      background: rgba(0, 0, 0, 0.8);
+      color: white;
+      text-align: center;
+      padding: 25px 10px;
+      font-size: 34px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+    }
+
+    .perfume-section {
+      padding: 30px 15px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 25px;
+    }
+
+    .perfume {
+      background: rgba(196, 181, 233, 0.9);
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 20px;
+      transition: transform 0.3s;
+    }
+
+    .perfume:hover {
+      transform: translateY(-5px);
+    }
+
+    .perfume img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .perfume h3 {
+      margin: 15px 0;
+      color: #b8860b;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #b8860b;
+      color: rgb(31, 23, 78);
+      padding: 10px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    .btn:hover {
+      background: #000;
+    }
+
+    #paymentPage {
+      display: none;
+      text-align: center;
+      padding: 40px 15px;
+      background: rgba(19, 2, 48, 0.92);
+      border-radius: 12px;
+      margin: 20px;
+    }
+
+    input {
+      padding: 10px;
+      width: 80%;
+      max-width: 400px;
+      margin-top: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    .whatsapp-btn {
+      display: inline-block;
+      background: #25D366;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 10px;
+      background: rgba(0, 0, 0, 0.85);
+      color: white;
+      margin-top: 40px;
+      font-size: 15px;
+    }
+
+    .bottom-info {
+      text-align: center;
+      background: rgba(255, 248, 225, 0.9);
+      padding: 10px;
+      font-size: 16px;
+      color: #333;
+      border-top: 2px solid #b8860b;
+      border-bottom: 2px solid #b8860b;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        font-size: 26px;
+      }
+
+      .perfume img {
+        height: 200px;
+      }
+
+      input {
+        width: 95%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>Suzie's Fragrances</header>
+
+  <div class="perfume-section" id="perfumeList">
+    <div class="perfume">
+      <img src="https://i.ibb.co/qLcZkBQJ/download.jpg" alt="Perfume 1">
+      <h3>mayar  190,000UGX</h3>
+      <a href="#" class="btn" onclick="openPayment('mayar 150,000UGX')">Buy Now</a>
+    </div>
+
+    <div class="perfume">
+      <img src="https://i.ibb.co/qY00nTxs/Armaf-Club-De-Nuit-Intense-Men-Parfum-Brivane-2715234.webp" alt="Perfume 2">
+      <h3>Club de unit 190,000UGX</h3>
+      <a href="#" class="btn" onclick="openPayment('mayar 150,000UGX')">Buy Now</a>
+    </div>
+
+    <div class="perfume">
+      <img src="https://i.ibb.co/vCzf9WKJ/661678a21152124de2032d3e-lattafa-badee-al-oud-sublime-edp-3-4-fl.jpg" alt="Perfume 3">
+      <h3>Sublime 150,000UGX</h3>
+      <a href="#" class="btn" onclick="openPayment('Sublime 150,000UGX')">Buy Now</a>
+    </div>
+
+    <div class="perfume">
+      <img src="https://i.ibb.co/1t2KS9pz/61x-Smcgdd-ML-AC-SL1000.jpg" alt="Perfume 4">
+      <h3>Oud for glory 135,000UGX</h3>
+      <a href="#" class="btn" onclick="openPayment('Oud for glory 135,000UGX')">Buy Now</a>
+    </div>
+
+    <div class="perfume">
+      <img src="https://i.ibb.co/Kzqv2wrT/download.jpg" alt="Perfume 5">
+      <h3>Blue de chanel (Trending) 260,000UGX</h3>
+      <a href="#" class="btn" onclick="openPayment('Blue de chanel (Trending) 260,000UGX')">Buy Now</a>
+    </div>
+
+    <div class="perfume">
+      <img src="https://i.ibb.co/xNR09Rr/dior-012623di-02.webp" alt="Perfume 6">
+      <h3>Dior Sauvage (Trending) 650,000UGX</h3>
+      <a href="#" class="btn" onclick="openPayment('Dior Sauvage (Trending) 650,000UGX')">Buy Now</a>
+    </div>
+
+    <div class="perfume">
+      <img src="https://i.ibb.co/Kcxs1c9L/252898.webp" alt="Perfume 7">
+      <h3>Valentino oumo (Trending) 550,000UGX</h3>
+      <a href="#" class="btn" onclick="openPayment('Perfume 7')">Buy Now</a>
+    </div>
+  </div>
+
+  <!-- Payment Page -->
+  <div id="paymentPage">
+    <h2 style="color:#b8860b;">💳 Make Payment</h2>
+    <p>To buy <span id="selectedPerfume" style="font-weight:bold;"></span>, please pay via MTN:</p>
+    <p><strong>Dial:</strong> *165*3*709619*Amount*1*PIN#</p>
+
+    <input type="text" id="transactionId" placeholder="Enter Transaction ID"><br><br>
+    <a href="#" class="whatsapp-btn" id="submitPayment">Submit Payment</a><br><br>
+    <a href="https://wa.me/256787523418?text=Hello%20Suzie's%20Fragrances,%20I%20have%20an%20inquiry." 
+       class="whatsapp-btn" style="background:#128C7E;">Inquiries 💬</a><br><br>
+    <a href="#" class="btn" onclick="backToShop()">Back to Shop</a>
+  </div>
+
+  <!-- Bottom Info -->
+  <div class="bottom-info">
+    📍 Location: Gulu City Mall, Shop 3<br>
+    📞 Contact: +256787523418 / +256701451582
+  </div>
+
+  <footer>© 2025 Suzie's Fragrances | All Rights Reserved</footer>
+
+  <script>
+    let perfumeName = "";
+
+    function openPayment(name) {
+      perfumeName = name;
+      document.getElementById("perfumeList").style.display = "none";
+      document.getElementById("paymentPage").style.display = "block";
+      document.getElementById("selectedPerfume").innerText = name;
+      window.scrollTo(0, 0);
+    }
+
+    function backToShop() {
+      document.getElementById("paymentPage").style.display = "none";
+      document.getElementById("perfumeList").style.display = "grid";
+      window.scrollTo(0, 0);
+    }
+
+    document.getElementById("submitPayment").addEventListener("click", function(e) {
+      e.preventDefault();
+      const id = document.getElementById("transactionId").value.trim();
+      if (id === "") {
+        alert("Please enter your Transaction ID before submitting.");
+        return;
+      }
+      const message = `Hello Suzie's Fragrances, I have made a payment for ${perfumeName}. My Transaction ID is ${id}.`;
+      const whatsappLink = `https://wa.me/256787523418?text=${encodeURIComponent(message)}`;
+      window.open(whatsappLink, "_blank");
+    });
+  </script>
+
+</body>
+</html>
